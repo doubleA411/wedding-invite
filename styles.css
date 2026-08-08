@@ -317,41 +317,6 @@ h1,h2,h3,p{ margin:0; }
 .venue-card__btn:hover{ background:var(--burgundy-deep); transform:translateY(-2px); }
 
 /* =========================================================
-   RSVP
-   ========================================================= */
-.rsvp{ padding:5rem 6vw 5.5rem; background:var(--cream); }
-.rsvp-form{ max-width:420px; margin:0 auto; display:flex; flex-direction:column; gap:1.1rem; }
-.rsvp-form__field{ display:flex; flex-direction:column; gap:.45rem; text-align:left; }
-.rsvp-form__field span{ font-family:var(--font-caps); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--burgundy); }
-.rsvp-form__field input,
-.rsvp-form__field select,
-.rsvp-form__field textarea{
-  font-family:var(--font-body); font-size:1rem; color:var(--ink);
-  padding:.75rem .9rem; border-radius:10px; border:1px solid var(--rose-soft);
-  background:#fff; resize:vertical;
-}
-.rsvp-form__field input:focus,
-.rsvp-form__field select:focus,
-.rsvp-form__field textarea:focus{
-  outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(182,134,47,.15);
-}
-.rsvp-form__submit{
-  margin-top:.4rem; font-family:var(--font-caps); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase;
-  color:#fff; background:linear-gradient(135deg, var(--burgundy), var(--rose)); border:none;
-  padding:1rem; border-radius:999px; cursor:pointer;
-  box-shadow:0 16px 32px rgba(124,31,52,.28);
-  transition:transform .25s var(--ease), box-shadow .25s var(--ease);
-}
-.rsvp-form__submit:hover{ transform:translateY(-2px); box-shadow:0 20px 40px rgba(124,31,52,.35); }
-.rsvp-form__thanks{
-  display:none; text-align:center; font-family:var(--font-body); font-style:italic;
-  color:var(--burgundy); margin-top:.4rem;
-}
-.rsvp-form.is-sent .rsvp-form__thanks{ display:block; }
-.rsvp-form.is-sent .rsvp-form__field,
-.rsvp-form.is-sent .rsvp-form__submit{ display:none; }
-
-/* =========================================================
    CLOSING
    ========================================================= */
 .closing{ padding:5.5rem 6vw; text-align:center; }
@@ -372,7 +337,6 @@ h1,h2,h3,p{ margin:0; }
    ========================================================= */
 @media (min-width:640px){
   .quote__text{ font-size:1.6rem; }
-  .rsvp-form{ max-width:460px; }
 }
 
 @media (prefers-reduced-motion: reduce){

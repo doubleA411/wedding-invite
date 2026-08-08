@@ -236,12 +236,4 @@
     });
   }
 
-  // ---- RSVP form (front-end only) ----
-  const rsvpForm = document.querySelector('[data-rsvp-form]');
-  if (rsvpForm){
-    rsvpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      rsvpForm.classList.add('is-sent');
-    });
-  }
 })();
