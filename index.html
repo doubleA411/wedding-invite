@@ -18,7 +18,7 @@
 <header class="hero" id="top" data-hero>
   <!-- Video starts paused on its first frame. Tapping the seal plays it once;
        when it ends, the video pauses on its last frame and the names reveal. -->
-  <video class="hero__video" data-hero-video muted playsinline preload="auto" poster="images/hero-poster.jpg">
+  <video class="hero__video" data-hero-video muted playsinline webkit-playsinline="true" x-webkit-airplay="allow" preload="auto" poster="images/hero-poster.jpg">
     <source src="videos/hero.mp4" type="video/mp4">
   </video>
   <div class="hero__veil" aria-hidden="true"></div>

@@ -8,22 +8,11 @@
     const tapBtn = hero.querySelector('[data-hero-tap]');
     let opened = false;
 
-    // Some browsers won't paint a <video>'s first frame until it has played
-    // at least once, even with preload="auto". Nudge it silently so the
-    // clip is visible behind the "Tap to Open" seal instead of a blank box.
-    function paintFirstFrame(){
-      const p = video.play();
-      if (p && p.then){
-        p.then(() => { video.pause(); video.currentTime = 0; }).catch(() => {});
-      } else {
-        video.pause();
-      }
-    }
-    if (video.readyState >= 2){
-      paintFirstFrame();
-    } else {
-      video.addEventListener('loadeddata', paintFirstFrame, { once: true });
-    }
+    // The poster attribute (a real extracted frame, see images/hero-poster.jpg)
+    // covers the "first frame" on load — no need to nudge playback for it,
+    // which on mobile networks was competing with the real tap-to-play
+    // request and made the clip feel like it never loaded.
+    video.load();
 
     // Matches the hero's longest .reveal-up delay + its animation length
     // (the scroll cue: --d:1.5s + .9s), so the name reveal finishes right
@@ -55,13 +44,16 @@
 
       video.addEventListener('timeupdate', onTimeUpdate);
       video.addEventListener('ended', finish, { once: true });
-      video.currentTime = 0;
+      // Fallback for a missing source, a decode error, or a slow/blocked
+      // connection — don't strand the guest looking at a paused seal.
+      video.addEventListener('error', finish, { once: true });
+      const stallTimer = setTimeout(() => { if (!revealed) finish(); }, 4500);
+      video.addEventListener('playing', () => clearTimeout(stallTimer), { once: true });
+
       const playPromise = video.play();
       if (playPromise && playPromise.catch){
-        playPromise.catch(() => { finish(); });
+        playPromise.catch(() => { clearTimeout(stallTimer); finish(); });
       }
-      // Fallback in case the source is missing or metadata never loads.
-      video.addEventListener('error', finish, { once: true });
     }
 
     tapBtn.addEventListener('click', openInvite);
