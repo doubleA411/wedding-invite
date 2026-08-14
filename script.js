@@ -1,6 +1,23 @@
 (() => {
   'use strict';
 
+  // ---- Background music: starts on the same tap that opens the invite ----
+  const bgAudio = document.querySelector('[data-bg-audio]');
+  const soundToggle = document.querySelector('[data-sound-toggle]');
+  if (bgAudio && soundToggle){
+    bgAudio.volume = 0.5;
+
+    function setMusicMuted(muted){
+      bgAudio.muted = muted;
+      soundToggle.classList.toggle('is-muted', muted);
+      soundToggle.setAttribute('aria-label', muted ? 'Play music' : 'Mute music');
+      soundToggle.setAttribute('aria-pressed', String(!muted));
+    }
+    setMusicMuted(false);
+
+    soundToggle.addEventListener('click', () => setMusicMuted(!bgAudio.muted));
+  }
+
   // ---- Hero: tap-to-open video ----
   const hero = document.querySelector('[data-hero]');
   if (hero){
@@ -31,6 +48,11 @@
       opened = true;
       tapBtn.disabled = true;
       hero.classList.add('hero--playing'); // hide the seal immediately
+
+      if (bgAudio){
+        bgAudio.play().catch(() => {});
+        soundToggle.hidden = false;
+      }
 
       function onTimeUpdate(){
         const lead = video.duration ? video.duration - REVEAL_LEAD_SECONDS : 0;

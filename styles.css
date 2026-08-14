@@ -79,6 +79,24 @@ h1,h2,h3,p{ margin:0; }
 .hero.hero--open .reveal-up{ animation:rise-up .9s var(--ease) forwards; animation-delay:var(--d, 0s); }
 
 /* =========================================================
+   BACKGROUND MUSIC TOGGLE
+   ========================================================= */
+.sound-toggle{
+  position:fixed; right:1.1rem; bottom:1.1rem; z-index:1000;
+  display:flex; align-items:center; justify-content:center;
+  width:42px; height:42px; border-radius:50%; border:none; cursor:pointer;
+  background:rgba(58,20,32,.55); backdrop-filter:blur(6px);
+  color:var(--gold-pale);
+  box-shadow:0 10px 24px rgba(58,20,32,.3);
+  transition:opacity .5s var(--ease), transform .3s var(--ease), background .25s var(--ease);
+}
+.sound-toggle:hover{ background:rgba(58,20,32,.75); transform:translateY(-2px); }
+.sound-toggle[hidden]{ display:none; }
+.sound-toggle__icon--off{ display:none; }
+.sound-toggle.is-muted .sound-toggle__icon--on{ display:none; }
+.sound-toggle.is-muted .sound-toggle__icon--off{ display:block; }
+
+/* =========================================================
    HERO
    ========================================================= */
 .hero{
